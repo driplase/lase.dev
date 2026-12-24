@@ -71,5 +71,6 @@ export default {
   
   show_more: 'もっと表示',
   
-  "footer.source_code": "ソースコード"
+  "footer.source_code": "ソースコード",
+  "footer.ai_usage_disclosure.translation": "韓国語、フランス語、スウェーデン語訳には <translategemma> を使用しているため、不自然または不正確である可能性があります。",
 }

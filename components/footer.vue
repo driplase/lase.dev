@@ -12,9 +12,10 @@
       <span class="small-text">&copy; {{ new Date().getFullYear() }} driplase</span>
     </div>
 
-    <!-- <div class="text-sm mt-2">
-      <Wiggle as="span" text class="inline-block no-link-blue text-gray-400 hover:text-gray-300">
+    <div class="text-sm mt-2 text-gray-400 leading-8">
+      <Wiggle as="p" text inline-block>
         <NuxtLink
+          class="no-link-blue hover:text-gray-300"
           to="https://github.com/driplase/lase.dev"
           target="_blank"
         >
@@ -25,7 +26,26 @@
         />
         </NuxtLink>
       </Wiggle>
-    </div> -->
+      <p>
+        {{ $t('footer.ai_usage_disclosure.translation')
+            .split("<translategemma>")[0] }}
+        <Wiggle text inline-block>
+          <NuxtLink 
+            to="https://ollama.com/library/translategemma"
+            class="no-link-blue hover:text-gray-300 underline"
+            target="_blank"
+          >
+            TranslateGemma
+            <Icon
+              name="tabler:external-link" 
+              class="icon"
+            />
+          </NuxtLink>
+        </Wiggle>
+        {{ $t('footer.ai_usage_disclosure.translation')
+            .split("<translategemma>")[1] }}
+      </p>
+    </div>
 
   </footer>
 </template>

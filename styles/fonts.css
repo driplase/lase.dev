@@ -8,7 +8,7 @@
 
 /* https://fontsapi.lase.dev/Lixeld/css */
 @font-face {
-  font-family: 'Lixeld';
+  font-family: 'Lixeld', 'lixeld';
   src: local('Lixeld'),
     url('https://cdn.jsdelivr.net/gh/ixbw/Lixeld@latest/lixeld.woff2') format('woff2'),
     url('https://cdn.jsdelivr.net/gh/ixbw/Lixeld@latest/lixeld.woff') format('woff');

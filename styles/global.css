@@ -6,13 +6,18 @@
 
 :root {
   --font-primary: /* 'Lase Sans', */
-      'Encode Sans', 
+      'Encode Sans',
       'Open Sans', 
       'M PLUS 2', 
       'Noto Sans', 
+      'Noto Sans Korean', 
       'Noto Sans Japanese';
 
-  --font-monospace: 'Ubuntu Sans Mono', 'Noto Sans Mono', 'M PLUS 1 Code', monospace;
+  --font-monospace: 'Ubuntu Sans Mono', 
+      'M PLUS 1 Code', 
+      'Nanum Gothic Coding',
+      'Noto Sans Mono', 
+      monospace;
   
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }

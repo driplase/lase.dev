@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { gsap } from 'gsap'
+import { gsap } from 'gsap';
 
 const props = withDefaults(defineProps<{
-  as?: string
-  text?: boolean
-  disabled?: boolean
+  as?: string;
+  text?: boolean;
+  disabled?: boolean;
+  inlineBlock?: boolean;
 }>(), {
   as: 'span',
   text: false,
   disabled: false,
+  inlineBlock: true,
 })
 
 const root = ref<HTMLElement | null>(null)
@@ -69,7 +71,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <component :is="as" ref="root" v-bind="$attrs">
+  <component :is="as" ref="root" v-bind="$attrs" :class="$attrs.class + (inlineBlock ? ' inline-block' : '')">
     <slot />
   </component>
 </template>

@@ -3,6 +3,7 @@ import Header from '@/components/header.vue';
 import Footer from '@/components/footer.vue';
 </script>
 <template>
+  
   <Header />
 
   <main class="items-center text-center">

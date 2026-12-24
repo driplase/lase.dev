@@ -1,5 +1,6 @@
 <script setup>
 import TranslatorIcon from './translatorIcon.vue';
+import localizationMetadata from '~/i18n/locales/meta.ts';
 
 const { locales, setLocale } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
@@ -19,7 +20,7 @@ function toggle() {
     </EffectWrapper>
     <ul :style="{ display: dropmenu ? 'block' : 'none' }" class="dropmenu">
       <li v-for="locale in locales">
-        <EffectWrapper as="a" wiggle woosh text href="#" class="link no-ul" :key="locale.code" @click.prevent.stop="setLocale(locale.code)">
+        <EffectWrapper as="a" wiggle woosh text href="#" :class="`link no-ul ${localizationMetadata[locale.code]?.isAi ? 'italic' : ''}`" :key="locale.code" @click.prevent.stop="setLocale(locale.code)">
           {{ locale.name }}
         </EffectWrapper>
       </li>

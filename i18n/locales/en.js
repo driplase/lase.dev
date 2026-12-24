@@ -70,5 +70,6 @@ export default {
 
   show_more: 'Show more',
 
-  "footer.source_code": "Source Code"
+  "footer.source_code": "Source Code",
+  "footer.ai_usage_disclosure.translation": "<translategemma> is used for the Korean, French, and Swedish translation. Translations may be unnatural or inaccurate.",
 }

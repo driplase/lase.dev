@@ -14,6 +14,7 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/image',
     '@nuxt/scripts',
+    '@nuxt/devtools',
   ],
   content: {
     experimental: { nativeSqlite: true },
@@ -31,8 +32,35 @@ export default defineNuxtConfig({
         'latin-ext', 
         'latin',
         'japanese',
+        'korean',
       ],
-    }
+    },
+    families: [
+      {
+        name: 'Nanum Gothic Coding',
+        provider: 'google',
+        global: true,
+        subsets: ['korean'],
+      },
+      {
+        name: 'M PLUS 2',
+        provider: 'google',
+        global: true,
+        subsets: ['japanese'],
+      },
+      {
+        name: 'M PLUS 1 Code',
+        provider: 'google',
+        global: true,
+        subsets: ['japanese'],
+      },
+      {
+        name: 'Noto Sans Korean',
+        provider: 'google',
+        global: true,
+        subsets: ['korean'],
+      },
+    ],
   },
   image: {
     domains: [
@@ -44,7 +72,7 @@ export default defineNuxtConfig({
   ],
   ssr: true,
   dayjs: {
-    locales: ['en', 'ja'],
+    locales: ['en', 'ja', 'ko', 'sv', 'fr'],
     plugins: ['relativeTime', 'utc', 'timezone'],
     defaultLocale: 'en',
     defaultTimezone: 'Asia/Tokyo',
@@ -56,14 +84,22 @@ export default defineNuxtConfig({
     defaultLocale: 'en',
     locales: [
       { code: 'en', name: 'english', file: 'en.js' },
+      { code: 'fr', name: 'français', file: 'fr.js' },
       { code: 'ja', name: '日本語', file: 'ja.js' },
-      { code: 'xi', name: 'éxlip', file: 'xi.js' },
+      { code: 'ko', name: '한국어', file: 'ko.js' },
+      { code: 'sv', name: 'svenska', file: 'sv.js' },
+      { code: 'xi', name: 'éxlip', file: 'xi.js' }, 
     ],
     lazy: true,
     strategy: 'prefix_except_default',
+    compilation: {
+      strictMessage: false,
+    }
   },
   routeRules: {
+    // @ts-expect-error
     '/test/**': { robots: false },
+    // @ts-expect-error
     '/chores/**': { robots: false },
   },
   robots: {
