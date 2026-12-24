@@ -55,7 +55,7 @@ export default defineNuxtConfig({
         subsets: ['japanese'],
       },
       {
-        name: 'Noto Sans Korean',
+        name: 'Noto Sans KR',
         provider: 'google',
         global: true,
         subsets: ['korean'],
