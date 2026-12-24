@@ -111,42 +111,44 @@ onMounted(async () => {
       
       <EffectWrapper as="h2" flash woosh class="font-bold origin-left" id="reciprocal">{{ $t('mutual_links') }}</EffectWrapper>
       <div class="socials">
-        <EffectWrapper
-          v-for="(link, idx) in linksData.reciprocal.sort((a, b) => a.title.localeCompare(b.title))"
-          :key="link.id || idx"
-          as="div"
-          wiggle
-          woosh
-          flash
-          text
-          class="links"
-        >
-          <component :is="link.dead ? LinkTomb : 'div'" :link="link">
-            <NuxtLink class="" :href="link.dead ? '#' : link.url" target="_blank" rel="noopener">
-              <NuxtImg
-                v-if="link.imageURL"
-                class="link-header"
-                :src="link.imageURL" 
-                :alt="link.title"
-                decoding="async"
-                draggable="false"
-              />
-              <span v-else>
-                {{ link.title }}
-                <Icon
-                  name="tabler:external-link" 
-                  class="icon"
+        <div class="columns-3 gap-0">
+          <EffectWrapper
+            v-for="(link, idx) in linksData.reciprocal.sort((a, b) => a.title.localeCompare(b.title))"
+            :key="link.id || idx"
+            as="div"
+            wiggle
+            woosh
+            flash
+            text
+            class="links break-inside-avoid w-fit"
+          >
+            <component :is="link.dead ? LinkTomb : 'div'" :link="link">
+              <NuxtLink class="" :href="link.dead ? '#' : link.url" target="_blank" rel="noopener">
+                <NuxtImg
+                  v-if="link.imageURL"
+                  class="link-header"
+                  :src="link.imageURL" 
+                  :alt="link.title"
+                  decoding="async"
+                  draggable="false"
                 />
-              </span>
-              <small
-                v-if="(link.id && $t(`links.items.${link.id}.description`) !== `links.items.${link.id}.description`) || link.description"
-                class="text-gray-400 text-sm block"
-              >
-                {{ link.id && $t(`links.items.${link.id}.description`) !== `links.items.${link.id}.description` ? $t(`links.items.${link.id}.description`) : link.description }}
-              </small>
-            </NuxtLink>
-          </component>
-        </EffectWrapper>
+                <span v-else>
+                  {{ link.title }}
+                  <Icon
+                    name="tabler:external-link" 
+                    class="icon"
+                  />
+                </span>
+                <small
+                  v-if="(link.id && $t(`links.items.${link.id}.description`) !== `links.items.${link.id}.description`) || link.description"
+                  class="text-gray-400 text-sm block"
+                >
+                  {{ link.id && $t(`links.items.${link.id}.description`) !== `links.items.${link.id}.description` ? $t(`links.items.${link.id}.description`) : link.description }}
+                </small>
+              </NuxtLink>
+            </component>
+          </EffectWrapper>
+        </div>
 
         <small class="opacity-72 whitespace-pre-wrap text-xs mb-1">{{ $t('links.mutual.desc') }}</small>
       </div>
@@ -155,44 +157,46 @@ onMounted(async () => {
       <div class="socials">
         <small class="opacity-72 whitespace-pre text-xs mb-1">{{ $t('links.others.desc') }}</small>
         
-        <EffectWrapper
-          v-for="(link, idx) in linksData.others"
-          :key="link.id || idx"
-          as="div"
-          wiggle
-          woosh
-          flash
-          text
-          class="links"
-        >
-          <component :is="link.dead ? LinkTomb : 'div'">
-            <NuxtLink class="" :href="link.dead ? '#' : link.url" target="_blank" rel="noopener">
-              <NuxtImg
-                v-if="link.imageURL"
-                class="link-header"
-                :src="link.imageURL" 
-                :alt="link.title"
-                decoding="async"
-                draggable="false"
-              />
-
-              <span v-else>
-                {{ link.title }}
-                <Icon
-                  name="tabler:external-link" 
-                  class="icon"
+        <div class="columns-4 gap-0">
+          <EffectWrapper
+            v-for="(link, idx) in linksData.others"
+            :key="link.id || idx"
+            as="div"
+            wiggle
+            woosh
+            flash
+            text
+            class="links break-inside-avoid w-fit"
+          >
+            <component :is="link.dead ? LinkTomb : 'div'">
+              <NuxtLink class="" :href="link.dead ? '#' : link.url" target="_blank" rel="noopener">
+                <NuxtImg
+                  v-if="link.imageURL"
+                  class="link-header"
+                  :src="link.imageURL" 
+                  :alt="link.title"
+                  decoding="async"
+                  draggable="false"
                 />
-              </span>
 
-              <small
-                v-if="(link.id && $t(`links.items.${link.id}.description`) !== `links.items.${link.id}.description`) || link.description"
-                class="text-gray-400 text-sm block"
-              >
-                {{ link.id && $t(`links.items.${link.id}.description`) !== `links.items.${link.id}.description` ? $t(`links.items.${link.id}.description`) : link.description }}
-              </small>
-            </NuxtLink>
-          </component>
-        </EffectWrapper>
+                <span v-else>
+                  {{ link.title }}
+                  <Icon
+                    name="tabler:external-link" 
+                    class="icon"
+                  />
+                </span>
+
+                <small
+                  v-if="(link.id && $t(`links.items.${link.id}.description`) !== `links.items.${link.id}.description`) || link.description"
+                  class="text-gray-400 text-sm block"
+                >
+                  {{ link.id && $t(`links.items.${link.id}.description`) !== `links.items.${link.id}.description` ? $t(`links.items.${link.id}.description`) : link.description }}
+                </small>
+              </NuxtLink>
+            </component>
+          </EffectWrapper>
+        </div>
 
       </div>
       
