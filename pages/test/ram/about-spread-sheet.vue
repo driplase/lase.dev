@@ -1,4 +1,11 @@
 <script setup>
+// since the spreadsheet url no longer works, i'm leaving this 404
+// i kinda want to keep the code even though i'm not even gonna use it
+throw createError({ 
+  statusCode: 404, 
+  statusMessage: `Page Not Found: ${route.path}`, 
+})
+
 async function getCsvFromSpreadSheet(url) {
   const prefix = /^\/\*O_o\*\/\ngoogle\.visualization\.Query\.setResponse\(/;
   const suffix = /\);$/;
